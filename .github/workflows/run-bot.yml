@@ -1,0 +1,33 @@
+name: Run Job Monitor
+
+on:
+  schedule:
+    # Runs every 30 minutes (Adjust cron expression as desired)
+    #- cron: '*/30 * * * *'
+  workflow_dispatch: # Allows you to manually trigger the script from GitHub UI
+
+jobs:
+  run-monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository Code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Execute Monitor Script
+      env:
+        API_URL: ${{ secrets.API_URL }}
+        DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        PLATFORM_NAME: "Microsoft Careers"
+        TARGET_KEYWORDS: "explore"
+      run: python monitor.py
