@@ -50,4 +50,4 @@ Add the keywords and the platform name, then enter how frequently you want it to
 - Execute the script to run an on-demand check against the target API:
 
     ```bash
-    python monitor.py
+    python main.py
